@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="profile">
+                <h1 class="profile_name">Ivan Nizar</h1>
+                <p class="profile_position">Staff IT</p>
+            </div>
+            <div class="datetime">
+                <p class="datetime_day" id="currentDay"></p>
+                <p class="datetime_date" id="currentDate"></p>
+                <p class="datetime_time" id="currentTime"></p>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <h2 class="section-title">Tambah Tugas Baru</h2>
+            <form id="taskForm" class="task-form">
+                <div class="form-group">
+                    <label for="taskInput" class="form-label">Deskripsi Tugas</label>
+                    <textarea 
+                        id="taskInput" 
+                        class="form-textarea"
+                        placeholder="Masukkan deskripsi tugas..."
+                        required
+                        aria-label="Input deskripsi tugas"
+                    ></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prioritySelect" class="form-label">Prioritas</label>
+                        <select id="prioritySelect" class="form-select" required>
+                            <option value="" disabled selected>Pilih prioritas</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dueDateInput" class="form-label">Batas Waktu</label>
+                        <input 
+                            type="date" 
+                            id="dueDateInput" 
+                            class="form-input"
+                            required
+                            aria-label="Input tanggal batas waktu"
+                        >
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="button-submit button-submit--primary" aria-label="Tambah tugas baru">
+                        <span class="button-icon" aria-hidden="true">
+                            <svg class="button-icon__svg" viewBox="0 0 24 24" role="img" focusable="false">
+                                <path d="M12 5v14m-7-7h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        Tambah Tugas
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="filter-section">
+            <h3 class="filter-title">Filter Prioritas:</h3>
+            <div class="filter-buttons">
+                <button class="button-filter button-filter--active active" data-filter="all" aria-label="Tampilkan semua tugas">
+                    Semua
+                </button>
+                <button class="button-filter" data-filter="low" aria-label="Filter tugas prioritas rendah">
+                    Low
+                </button>
+                <button class="button-filter" data-filter="medium" aria-label="Filter tugas prioritas sedang">
+                    Medium
+                </button>
+                <button class="button-filter" data-filter="high" aria-label="Filter tugas prioritas tinggi">
+                    High
+                </button>
+            </div>
+            <button 
+                id="clearTasksButton" 
+                class="button-submit button-submit--danger" 
+                type="button" 
+                aria-label="Hapus semua tugas"
+            >
+                <span class="button-icon" aria-hidden="true">
+                    <svg class="button-icon__svg" viewBox="0 0 24 24" role="img" focusable="false">
+                        <path d="M3 6h18m-2 0-1 14H6L5 6m5 0V4h4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 10v6m4-6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Hapus Semua Tugas
+            </button>
+        </section>
+
+        <main class="tasks-container">
+            <div class="tasks-column tasks-column--todo">
+                <div class="column-header">
+                    <h2 class="column-title">To Do</h2>
+                    <span class="task-count" id="todoCount">0</span>
+                </div>
+                <ul id="todoList" class="task-list" aria-label="Daftar tugas yang harus dikerjakan">
+                </ul>
+            </div>
+
+            <div class="tasks-column tasks-column--done">
+                <div class="column-header">
+                    <h2 class="column-title">Done</h2>
+                    <span class="task-count" id="doneCount">0</span>
+                </div>
+                <ul id="doneList" class="task-list" aria-label="Daftar tugas yang sudah selesai">
+                </ul>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
